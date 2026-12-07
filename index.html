@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf7f2">
+  <meta name="description" content="A thoughtful home for the little rituals that keep your pets happy and healthy.">
+  <title>Paws &amp; Care — Happy pets, happy days</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-view-link="dashboard" aria-label="Paws and Care home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 74 52" role="presentation">
+            <path class="cat-outline" d="M5 45 8 20 21 29 32 19 36 45c-8 7-22 7-31 0Z"/>
+            <path class="cat-patch" d="m8 20 13 9 11-10-2 14c-6 2-14 1-20-4Z"/>
+            <path class="cat-outline second" d="m38 45 4-27 12 10 12-10 4 27c-8 7-23 7-32 0Z"/>
+            <path class="cat-eye" d="M49 38h1m11 0h1"/>
+            <path class="cat-nose" d="m55 42 2 2 2-2"/>
+          </svg>
+        </span>
+        <span><strong>Paws <i>&amp;</i> Care</strong><small>the little things, lovingly</small></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" type="button" data-view-link="dashboard"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg> Dashboard</button>
+        <button class="nav-link" type="button" data-view-link="pets"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 1-12 5 4 2-6 2 6 5-4 1 12c-4 3-12 3-16 0Z"/><path d="M9 16h.1m6.8 0h.1"/></svg> My pets</button>
+        <button class="nav-link" type="button" data-view-link="feeding"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h16c-.7 4.5-3.5 7-8 7s-7.3-2.5-8-7Z"/><path d="M7 10c0-1.2 1-1.4 1-2.7M12 10c0-1.2 1-1.4 1-2.7M17 10c0-1.2 1-1.4 1-2.7"/></svg> Feeding</button>
+        <button class="nav-link" type="button" data-view-link="health"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.2-8 11-8 11Z"/><path d="M12 9v6m-3-3h6"/></svg> Health &amp; visits</button>
+        <button class="nav-link" type="button" data-view-link="care"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/></svg> Daily care</button>
+        <button class="nav-link" type="button" data-view-link="settings"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2m0 14v2M3 12h2m14 0h2m-2.6-6.4-1.4 1.4m-10 10-1.4 1.4m12.8 0-1.4-1.4m-10-10L4.6 5.6"/><circle cx="12" cy="12" r="6"/></svg> Settings</button>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="note-paw" aria-hidden="true">🐾</span>
+        <p>Every little thing you do makes their world a little brighter.</p>
+        <span>Made with love ♡</span>
+      </div>
+    </aside>
+
+    <div class="page-column">
+      <header class="topbar">
+        <button class="menu-toggle icon-button" type="button" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div class="topbar-date" id="todayLabel"></div>
+        <button class="theme-toggle icon-button" type="button" id="themeToggle" aria-label="Switch to dark mode" title="Switch color theme"><span aria-hidden="true">◐</span></button>
+        <button class="reminder-button" type="button" data-view-link="dashboard" aria-label="View reminders">
+          <svg class="bell-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Zm-8 12h4"/></svg><span>Reminders</span><b id="reminderCount">0</b>
+        </button>
+      </header>
+
+      <main id="mainContent">
+        <section class="view active" id="view-dashboard" aria-labelledby="dashboardTitle">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow">YOUR LITTLE CORNER OF CARE</p>
+              <h1 id="dashboardTitle">Good day, <span id="welcomeName">pet parent</span> <span aria-hidden="true">✳</span></h1>
+              <p class="subheading">A happy routine makes happy paws. Here's your day at a glance.</p>
+            </div>
+            <button class="button button-primary" type="button" data-action="add-pet"><span aria-hidden="true">＋</span> Add a pet</button>
+          </div>
+
+          <div class="summary-grid" id="summaryCards"></div>
+
+          <div class="dashboard-grid">
+            <section class="card task-card">
+              <div class="section-heading">
+                <div><p class="eyebrow">TODAY</p><h2>Little things to do</h2></div>
+                <button class="text-button" type="button" data-view-link="care">See checklist <span aria-hidden="true">→</span></button>
+              </div>
+              <div id="todayTasks" class="task-list"></div>
+            </section>
+            <section class="card reminder-card">
+              <div class="section-heading">
+                <div><p class="eyebrow">COMING UP</p><h2>Gentle reminders</h2></div>
+                <span class="heading-icon" aria-hidden="true">💌</span>
+              </div>
+              <div id="upcomingReminders" class="reminder-list"></div>
+            </section>
+          </div>
+
+          <section class="section-block">
+            <div class="section-heading">
+              <div><p class="eyebrow">YOUR FAMILY</p><h2>Meet your lovely pets</h2></div>
+              <button class="text-button" type="button" data-view-link="pets">All pets <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="pet-grid" id="dashboardPets"></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-pets" aria-labelledby="petsTitle" hidden>
+          <div class="welcome-row">
+            <div><p class="eyebrow">YOUR FAMILY</p><h1 id="petsTitle">My pets <span aria-hidden="true">🐾</span></h1><p class="subheading">All the details that make each one uniquely wonderful.</p></div>
+            <button class="button button-primary" type="button" data-action="add-pet"><span aria-hidden="true">＋</span> Add a pet</button>
+          </div>
+          <div class="pet-grid" id="allPets"></div>
+        </section>
+
+        <section class="view" id="view-feeding" aria-labelledby="feedingTitle" hidden>
+          <div class="welcome-row">
+            <div><p class="eyebrow">HAPPY TUMMIES</p><h1 id="feedingTitle">Feeding time <span aria-hidden="true">🥣</span></h1><p class="subheading">Keep meals on schedule and give every bowl a little check.</p></div>
+            <button class="button button-primary" type="button" data-action="add-meal"><span aria-hidden="true">＋</span> Add a meal</button>
+          </div>
+          <div class="toolbar card">
+            <label for="feedingPetFilter">Show meals for</label>
+            <select id="feedingPetFilter" class="select-control"></select>
+            <span class="toolbar-hint" id="feedingDateLabel"></span>
+          </div>
+          <div id="feedingContent"></div>
+        </section>
+
+        <section class="view" id="view-health" aria-labelledby="healthTitle" hidden>
+          <div class="welcome-row">
+            <div><p class="eyebrow">FEELING THEIR BEST</p><h1 id="healthTitle">Health &amp; visits <span aria-hidden="true">🩺</span></h1><p class="subheading">Keep vaccinations and vet visits together in one cozy spot.</p></div>
+            <button class="button button-primary" type="button" data-action="add-appointment"><span aria-hidden="true">＋</span> Add a visit</button>
+          </div>
+          <section class="card health-overview">
+            <div class="health-icon" aria-hidden="true">💜</div>
+            <div><h2>Care that keeps them thriving</h2><p>Add upcoming appointments and vaccine dates so nothing slips through the cracks.</p></div>
+          </section>
+          <div id="healthContent" class="appointment-list"></div>
+        </section>
+
+        <section class="view" id="view-care" aria-labelledby="careTitle" hidden>
+          <div class="welcome-row">
+            <div><p class="eyebrow">A LITTLE LOVE, EVERY DAY</p><h1 id="careTitle">Daily care <span aria-hidden="true">✨</span></h1><p class="subheading">Small routines add up to a whole lot of happy.</p></div>
+            <button class="button button-primary" type="button" data-action="add-care-task"><span aria-hidden="true">＋</span> Add a task</button>
+          </div>
+          <div class="toolbar card">
+            <label for="carePetFilter">Care for</label>
+            <select id="carePetFilter" class="select-control"></select>
+            <span class="toolbar-hint">Resets each new day</span>
+          </div>
+          <div id="careContent"></div>
+          <section class="section-block">
+            <div class="section-heading"><div><p class="eyebrow">GROWING STRONG</p><h2>Weight history</h2></div><button class="button button-soft" type="button" data-action="add-weight">＋ Add weight</button></div>
+            <div id="weightContent"></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-settings" aria-labelledby="settingsTitle" hidden>
+          <div class="welcome-row">
+            <div><p class="eyebrow">YOUR SPACE, YOUR WAY</p><h1 id="settingsTitle">A few preferences <span aria-hidden="true">✳</span></h1><p class="subheading">Make this little corner feel like yours. Your choices stay on this device.</p></div>
+          </div>
+          <form id="settingsForm" class="settings-grid">
+            <section class="card settings-card">
+              <span class="settings-icon" aria-hidden="true">♡</span>
+              <div><p class="eyebrow">A PERSONAL TOUCH</p><h2>What should we call you?</h2><p class="settings-description">Your name appears in the welcome on your dashboard.</p></div>
+              <label class="settings-field" for="settingName">Your name<input id="settingName" name="parentName" type="text" placeholder="Pet parent"></label>
+            </section>
+            <section class="card settings-card">
+              <span class="settings-icon" aria-hidden="true">☼</span>
+              <div><p class="eyebrow">LIGHT YOUR WAY</p><h2>Choose your look</h2><p class="settings-description">Pick a calm light canvas or a softer evening palette.</p></div>
+              <label class="settings-field" for="settingTheme">Color theme<select id="settingTheme" name="theme"><option value="light">Warm light</option><option value="dark">Soft dark</option></select></label>
+            </section>
+            <section class="card settings-card">
+              <span class="settings-icon" aria-hidden="true">⌁</span>
+              <div><p class="eyebrow">A GENTLE NUDGE</p><h2>Appointment reminders</h2><p class="settings-description">Choose how far ahead a visit appears in your dashboard reminders.</p></div>
+              <label class="settings-field" for="settingReminderDays">Remind me within<input id="settingReminderDays" name="reminderDays" type="number" min="1" step="1" value="7" required></label>
+            </section>
+            <div class="settings-footer"><p id="settingsSaved" role="status">Your changes are saved in this browser.</p><button class="button button-primary" type="submit">Save preferences</button></div>
+          </form>
+        </section>
+      </main>
+      <footer class="app-footer">A little care goes a long way <span aria-hidden="true">🐾</span></footer>
+    </div>
+  </div>
+
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <dialog class="app-dialog" id="appDialog" aria-labelledby="dialogTitle">
+    <div id="dialogContent"></div>
+  </dialog>
+</body>
+</html>
